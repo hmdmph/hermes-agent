@@ -54,8 +54,11 @@ or [WSL2](../user-guide/windows-wsl-quickstart.md).
 The Termux APT package is **not built by default**: a release includes it only
 when it is cut with `release.py release --with termux`. A release without Termux
 leaves the Termux APT channel on its previous release.
-The legacy `Hermes-Setup.dmg` bootstrap installer is built for Apple Silicon
-only, so on an Intel Mac it reports "not supported on this Mac".
+The legacy `Hermes-Setup.dmg` bootstrap installer is a universal binary
+(`arm64` + `x86_64`), so the same download runs on Intel and Apple Silicon Macs;
+its CI build verifies both slices are present and smoke-launches the `x86_64`
+slice on Intel hardware. That coverage does not change the Tier 1 priority
+assigned to Apple Silicon.
 Linux desktop AppImages (`x86_64` on Ubuntu 22.04 / Debian 12 `glibc 2.35+`
 with optional CUDA/ROCm engines on `glibc 2.38+`; `arm64` on Ubuntu 24.04 /
 Debian 13 `glibc 2.39+`) are built and install-smoked on canary tags. A canary
